@@ -1,83 +1,48 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en" data-theme="dark">
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
-
-    <title>Rammerhead Proxy</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="referrer" content="no-referrer">
+    <title>Nexora</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4f4f4'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%23111' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='7' r='2.6' fill='%23e8682a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="nexora.css">
 </head>
-
 <body>
-    <header>
-        <img src="logo.png" />
-        <h1>Rammerhead Proxy</h1>
-    </header>
-    <div class="container mb-5">
-        <p class="mt-3 mb-3 font-weight">Join the <a href="https://discord.gg/VNT4E7gN5Y">Discord server</a> for updates
-            or just chat about life</p>
-        <p class="mb-0 font-weight-bold">Notice: inactive sessions will be deleted after 3 days.</p>
-        <p class="mb-3 font-weight-bold">Notice 2: Treat every session id like an isolated incognito browser that
-            belongs only to you. DO NOT SHARE THE SESSION ID. All logins that you make with the session id will be saved
-            in that session. Anyone that has your session id or session url CAN ACCESS your logged in sites.</p>
-        <p class="mb-3 font-weight-bold text-danger" id="error-text" style="display: none">Error: some text</p>
-        <div class="input-group mb-2" id="password-wrapper" style="display: none">
-            <div class="input-group-prepend">
-                <span class="input-group-text">Enter password</span>
+    <div id="app">
+        <header id="chrome">
+            <div id="tabstrip">
+                <button id="brand" class="ibtn" title="New tab" aria-label="New tab"></button>
+                <div id="tabs" role="tablist"></div>
+                <button id="newtab" class="ibtn" title="New tab (Alt+T)" aria-label="New tab"></button>
             </div>
-            <input type="password" class="form-control" id="session-password"
-                placeholder="Password is given by host of this site.">
-        </div>
-        <div class="input-group mb-2">
-            <div class="input-group-prepend">
-                <span class="input-group-text">Enter URL</span>
-            </div>
-            <input type="text" class="form-control" id="session-url" placeholder="https://www.google.com/">
-            <div class="input-group-append">
-                <button class="btn btn-success" id="session-go">Go!</button>
-            </div>
-        </div>
-        <div class="input-group mb-4">
-            <div class="input-group-prepend">
-                <span class="input-group-text">Session ID</span>
-            </div>
-            <input readonly type="text" class="form-control disable-text" id="session-id"
-                placeholder="click onn 'Create new session ID' or 'Fill in existing session ID' from below">
-            <div class="input-group-append">
-                <button class="btn btn-secondary" id="session-create-btn" type="button">Create new session ID</button>
-            </div>
-        </div>
-        <button class="btn btn-outline-secondary" id="session-advanced-toggle">Show advanced options</button>
-        <div class="mt-2 mb-4" id="session-advanced-container" style="display: none">
-            <div class="form-check mb-1">
-                <input class="form-check-input" type="checkbox" value="" id="session-shuffling">
-                <label class="form-check-label" for="session-shuffling">Enable URL Shuffling</label>
-            </div>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">HTTP Proxy</span>
+            <div id="toolbar">
+                <button id="back" class="ibtn" title="Back (Alt+←)" aria-label="Back"></button>
+                <button id="forward" class="ibtn" title="Forward (Alt+→)" aria-label="Forward"></button>
+                <button id="reload" class="ibtn" title="Reload (Alt+R)" aria-label="Reload"></button>
+                <button id="home" class="ibtn" title="Home" aria-label="Home"></button>
+                <div id="omnibox">
+                    <span id="siteicon"></span>
+                    <input id="address" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="go" inputmode="url" placeholder="Search or enter address">
+                    <button id="copyurl" class="ibtn small" title="Copy address" aria-label="Copy address"></button>
+                    <div id="suggest" hidden></div>
                 </div>
-                <input type="text" class="form-control" id="session-httpproxy"
-                    placeholder="http://username:password@proxyipaddress:proxyport">
+                <button id="net" class="ibtn" title="Connection" aria-label="Connection status"><span id="netdot"></span></button>
+                <button id="devbtn" class="ibtn" title="Developer tools (F12)" aria-label="Developer tools"></button>
+                <button id="menubtn" class="ibtn" title="Menu" aria-label="Menu"></button>
             </div>
-        </div>
+            <div id="progress"><i></i></div>
+        </header>
+        <main id="main">
+            <div id="viewport"></div>
+            <section id="devtools" hidden></section>
+        </main>
     </div>
-    <div class="row justify-content-center m-0">
-        <table class="table w-75 table-striped table-bordered">
-            <thead>
-                <tr>
-                    <th>Session ID</th>
-                    <th>Created on</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </div>
+    <div id="layer"></div>
+    <script src="nexora.js"></script>
 </body>
-
 </html>

@@ -17,6 +17,10 @@ Rather than presenting users with a traditional proxy interface, Nexora wraps th
 - **Broad Website Compatibility** — Supports a wide range of websites through the Rammerhead engine.
 - **Customizable Experience** — Extend and modify the browser interface to suit your needs.
 
+## Browser shell
+
+`public/index.html` is a full browser UI (tabs, address bar, menu, settings, history, private sessions, dev tools) around the proxy. Every tab is a frame on the proxy's own origin; links, forms and `window.open` that ask for a new window become tabs instead of real windows. The original launcher is still available at `/classic.html`. Source: `public/nexora.js`, `public/nexora.css`.
+
 ## Powered by Rammerhead
 
 Nexora uses [Rammerhead](https://github.com/binary-person/rammerhead), an open-source web proxy based on TestCafe Hammerhead.
