@@ -1,38 +1,80 @@
-# rammerhead
+# Nexora
 
-> proxy based on testcafe-hammerhead (password is `sharkie4life`)
+**A modern browser experience powered by Rammerhead.**
 
-Demo link: https://demo-opensource.rammerhead.org
+Nexora is a browser-style web experience built on top of [Rammerhead](https://github.com/binary-person/rammerhead), featuring a custom browser shell, a polished interface, and the flexibility of Rammerhead's proxy technology.
 
-Polished closed-source-for-now browser version: https://browser.rammerhead.org (more links by awesome community members in the discord server at the end of readme)
+Rather than presenting users with a traditional proxy interface, Nexora wraps the underlying technology in a more complete browser experience, designed to feel familiar, modern, and easy to use.
 
+> Nexora is a fork of Rammerhead, with its own browser interface and customizations.
 
-## Supporting me and contributing
+## Features
 
-Server infrastructure costs money and developing this project consumes a lot of my time, so I would appreciate it greatly if you become a Patreon member: https://www.patreon.com/rammerhead
+- **Custom Browser Shell** — A modern, browser-inspired interface built specifically for Nexora.
+- **Rammerhead Engine** — Uses Rammerhead's proxy technology to load supported websites.
+- **Session Support** — Create and manage browsing sessions.
+- **Cookie & Local Storage Persistence** — Preserve session data between visits.
+- **Broad Website Compatibility** — Supports a wide range of websites through the Rammerhead engine.
+- **Customizable Experience** — Extend and modify the browser interface to suit your needs.
 
+## Powered by Rammerhead
 
-## Who is this package for
+Nexora uses [Rammerhead](https://github.com/binary-person/rammerhead), an open-source web proxy based on TestCafe Hammerhead.
 
-Package is for those who want a fully-configurable proxy that works on many sites
+Rammerhead handles the underlying website proxying, session management, and browser-side request handling, while Nexora provides its own browser shell and user experience.
 
-## Effectiveness of proxy
+Nexora would not be possible without the work of the original Rammerhead developers and contributors.
 
-This proxy supports proxying
-- basically everything except google logins
+## Installation & Setup
 
-## Features of proxy
+### Requirements
 
-The proxy allows users to create a "session". When they access their session, their localStorage and cookies will be synced with rammerhead. This allows for accurately mocking cookied requests and conveniently save their logins even if they switch devices. This also enables users to configure a custom HTTP proxy server for rammerhead to connect to for the session.
+- Node.js (v16 or newer; use a currently supported Node.js release where possible)
+- npm
 
-## Installing and running
+### Getting started
 
-Rammerhead recommends you to have at least **node v16** to be installed. Once you installed nodejs, clone the repo, then run `npm install` and `npm run build`.
+Clone the repository:
 
-After, configure your settings in [src/config.js](src/config.js). If you wish to consistently pull updates from this repo without the hassle of merging, create `config.js` in the root folder so they override the configs in `src/`.
+```bash
+git clone https://github.com/winklegames/nexora.git
+cd nexora
+```
 
-Finally run the following to start rammerhead: `node src/server.js`
+Install dependencies:
 
-## Discord server
+```bash
+npm install
+```
 
-For any user-help non-issue related questions, especially pertaining to Rammerhead Browser, please ask them here: [Rammerhead Support Server](https://discord.gg/VNT4E7gN5Y).
+Build the project:
+
+```bash
+npm run build
+```
+
+Start the server:
+
+```bash
+node src/server.js
+```
+
+Configure the underlying Rammerhead settings in `src/config.js` or create a root-level `config.js` to override the default configuration.
+
+## Credits & Acknowledgements
+
+Nexora is a fork of [Rammerhead](https://github.com/binary-person/rammerhead).
+
+Special thanks to the Rammerhead developers and contributors for creating and maintaining the proxy technology that powers this project.
+
+- **Rammerhead:** https://github.com/binary-person/rammerhead
+- **Rammerhead Demo:** https://demo-opensource.rammerhead.org
+- **Rammerhead Support:** https://discord.gg/VNT4E7gN5Y
+
+## License
+
+Nexora is derived from Rammerhead. Please refer to the original repository's license and preserve all applicable copyright notices and attribution when distributing this fork.
+
+---
+
+**Nexora** — A different way to browse.
