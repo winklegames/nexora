@@ -7,13 +7,15 @@ const RammerheadCloudflareCapSolver = require("./classes/RammerheadCloudflareCap
 const RammerheadCloudflare2Captcha = require("./classes/RammerheadCloudflare2Captcha.js");
 
 const enableWorkers = os.cpus().length !== 1;
+// hosted on Fly.io (or told to by BIND_ADDRESS): listen on all interfaces and trust Fly's proxy headers
+const isFly = !!process.env.FLY_APP_NAME;
 
 module.exports = {
     //// HOSTING CONFIGURATION ////
 
-    bindingAddress: '127.0.0.1',
-    port: 8080,
-    crossDomainPort: 8081,
+    bindingAddress: process.env.BIND_ADDRESS || (isFly ? '0.0.0.0' : '127.0.0.1'),
+    port: Number(process.env.PORT) || 8080,
+    crossDomainPort: isFly ? null : 8081,
     publicDir: path.join(__dirname, '../public'), // set to null to disable
 
     // enable or disable multithreading
@@ -27,14 +29,21 @@ module.exports = {
     // this function's return object will determine how the client url rewriting will work.
     // set them differently from bindingAddress and port if rammerhead is being served
     // from a reverse proxy.
-    getServerInfo: () => ({ hostname: 'localhost', port: 8080, crossDomainPort: 8081, protocol: 'http:' }),
+    getServerInfo: isFly
+        ? (req) => {
+              // public https address; the host comes from the request so the fly.dev name and custom domains both work
+              const host = (req && (req.headers['x-forwarded-host'] || req.headers.host)) || process.env.FLY_APP_NAME + '.fly.dev';
+              return { hostname: host.split(':')[0], port: 443, crossDomainPort: null, protocol: 'https:' };
+          }
+        : () => ({ hostname: 'localhost', port: 8080, crossDomainPort: 8081, protocol: 'http:' }),
     // example of non-hard-coding the hostname header
     // getServerInfo: (req) => {
     //     return { hostname: new URL('http://' + req.headers.host).hostname, port: 443, crossDomainPort: 8443, protocol: 'https: };
     // },
 
     // enforce a password for creating new sessions. set to null to disable
-    password: 'sharkie4life',
+    // on a host, set it with e.g. `fly secrets set PASSWORD=...`
+    password: process.env.PASSWORD || 'sharkie4life',
 
     // disable or enable localStorage sync (turn off if clients send over huge localStorage data, resulting in huge memory usages)
     disableLocalStorageSync: false,
@@ -115,7 +124,7 @@ module.exports = {
     generatePrefix: (level) => `[${new Date().toISOString()}] [${level.toUpperCase()}] `,
 
     // logger depends on this value
-    getIP: (req) => req.socket.remoteAddress
+    getIP: (req) => (isFly && req.headers['fly-client-ip']) || req.socket.remoteAddress
     // use the example below if rammerhead is sitting behind a reverse proxy like nginx
     // getIP: req => (req.headers['x-forwarded-for'] || req.connection.remoteAddress || '').split(',')[0].trim()
 };
