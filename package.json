@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "scripts": {
     "preinstall": "npm install --package-lock-only --ignore-scripts && npx npm-force-resolutions",
-    "start": "node src/server.js",
+    "start": "npm run build && node src/server.js",
     "build": "node src/build.js",
     "bstart": "npm run build && npm run start",
     "test": "node src/build.js && node --test --test-concurrency=1 \"test/**/*.test.js\"",
@@ -14,19 +14,12 @@
     "clientes5": "es-check es5 src/client/*.js public/**/*.js",
     "check": "npm run format && npm run lint && npm run build"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/binary-person/rammerhead.git"
-  },
-  "author": "Simon Cheng <simoncheng559@gmail.com> (https://github.com/binary-person)",
+  "author": "Simon Cheng",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/binary-person/rammerhead/issues"
-  },
-  "homepage": "https://github.com/binary-person/rammerhead#readme",
   "dependencies": {
     "async-exit-hook": "^2.0.1",
     "crypto-md5": "^1.0.0",
+    "dotenv-flow": "^3.2.0",
     "http-proxy-agent": "^7.0.0",
     "lru-cache": "^7.14.1",
     "mime": "^2.5.2",
@@ -41,7 +34,6 @@
   },
   "devDependencies": {
     "babel-eslint": "^10.1.0",
-    "dotenv-flow": "^3.2.0",
     "eslint": "^7.32.0",
     "npm-force-resolutions": "0.0.10",
     "playwright": "^1.64.0",
