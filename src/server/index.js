@@ -1,6 +1,11 @@
 const cluster = require('cluster');
 if (cluster.isMaster) {
-    require('dotenv-flow').config();
+    try {
+        // a devDependency: absent in production installs (npm ci --omit=dev), where .env files aren't needed
+        require('dotenv-flow').config();
+    } catch (e) {
+        if (e.code !== 'MODULE_NOT_FOUND') throw e;
+    }
 }
 
 const exitHook = require('async-exit-hook');
